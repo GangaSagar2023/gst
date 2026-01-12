@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GangaSagar TechniServ - Technical Services for Rotary Equipment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2c5f8d;
+            --light-blue: #e8f1f8;
+            --accent-orange: #f5a742;
+            --accent-red: #d64545;
+            --dark-text: #2d3748;
+            --light-text: #4a5568;
+            --white: #ffffff;
+            --gray-bg: #f7fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1a4366 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo-section p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: var(--white);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(245, 167, 66, 0.3);
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            background: #e69630;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 167, 66, 0.4);
+        }
+
+        .cta-button-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-blue);
+            margin: 0.5rem;
+        }
+
+        .cta-button-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--gray-bg);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-orange);
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .company-images {
+            margin-bottom: 2rem;
+        }
+
+        .image-placeholder {
+            background: var(--light-blue);
+            border: 2px dashed var(--primary-blue);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--light-text);
+        }
+
+        .image-placeholder span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-section {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .founder-photo-placeholder {
+            flex-shrink: 0;
+            width: 150px;
+            height: 150px;
+            background: var(--light-blue);
+            border: 2px dashed var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+        }
+
+        .founder-photo-placeholder span {
+            font-size: 3rem;
+        }
+
+        .founder-photo-placeholder p {
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        .founder-info {
+            background: var(--light-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-orange);
+            flex: 1;
+        }
+
+        .founder-info p {
+            margin: 0;
+            text-align: left;
+        }
+
+        .founder-info strong {
+            color: var(--primary-blue);
+        }
+
+        .quality-standards {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .quality-standards h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .standards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .standard-item {
+            padding: 1rem;
+            background: var(--light-blue);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .standard-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-orange);
+        }
+
+        .standard-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 3px solid var(--accent-orange);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            color: var(--light-text);
+        }
+
+        .service-card li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Portfolio Section */
+        .portfolio-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--light-text);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .portfolio-image-placeholder {
+            background: var(--light-blue);
+            border-bottom: 3px solid var(--accent-orange);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--light-text);
+        }
+
+        .portfolio-image-placeholder span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-card-header {
+            background: linear-gradient(135deg, var(--primary-blue), #1a4366);
+            color: var(--white);
+            padding: 1.5rem;
+        }
+
+        .portfolio-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-meta {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .portfolio-card-body {
+            padding: 1.5rem;
+            color: var(--light-text);
+        }
+
+        .portfolio-card-body p {
+            margin-bottom: 0.8rem;
+        }
+
+        .project-description {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-blue);
+        }
+
+        .portfolio-placeholder {
+            text-align: center;
+            padding: 3rem;
+            background: var(--light-blue);
+            border-radius: 8px;
+            color: var(--light-text);
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .testimonial-quote {
+            font-size: 4rem;
+            color: var(--accent-orange);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial-text {
+            color: var(--light-text);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            border-top: 2px solid var(--light-blue);
+            padding-top: 1rem;
+        }
+
+        .testimonial-author strong {
+            display: block;
+            color: var(--primary-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .testimonial-author span {
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item-icon {
+            color: var(--accent-orange);
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+
+        .contact-item-content {
+            flex: 1;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--primary-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-orange);
+        }
+
+        .business-details {
+            background: var(--light-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .business-details p {
+            margin-bottom: 0.8rem;
+            color: var(--light-text);
+        }
+
+        .business-details strong {
+            color: var(--primary-blue);
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-form-container h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid var(--light-blue);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 3px rgba(245, 167, 66, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-button {
+            background: var(--accent-orange);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(245, 167, 66, 0.3);
+        }
+
+        .submit-button:hover {
+            background: #e69630;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 167, 66, 0.4);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            nav li {
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            nav a {
+                display: block;
+                padding: 1rem 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero .tagline {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button,
+            .cta-button-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .founder-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .founder-photo-placeholder {
+                margin: 0 auto;
+            }
+
+            .founder-info {
+                text-align: center;
+            }
+
+            .founder-info p {
+                text-align: center;
+            }
+
+            .standards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .portfolio-grid,
+            .testimonials-grid,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>GangaSagar TechniServ</h1>
+                <p>No matter where you are, we're here for you</p>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Expert Technical Services for Rotary Equipment</h2>
+            <p class="tagline">25+ Years of Professional Experience in Pump Industry</p>
+            <p class="tagline">Specializing in Installation, Commissioning, Troubleshooting, Repairs & Maintenance</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="cta-button">Request a Quote</a>
+                <a href="mailto:chandrakant_kpatil@hotmail.com" class="cta-button-secondary">Email Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <div class="company-images">
+                <div class="image-placeholder company-photo">
+                    <span>Company Photo</span>
+                    <p>Add your company/facility image here</p>
+                </div>
+            </div>
+            
+            <p>
+                GangaSagar TechniServ is a micro-sized firm established in May 2023, specializing in providing 
+                technical services for rotary equipment. We bring professional expertise and dedication to every 
+                project, ensuring reliable solutions for your industrial needs.
+            </p>
+            
+            <div class="founder-section">
+                <div class="founder-photo-placeholder">
+                    <span>👤</span>
+                    <p>Founder Photo</p>
+                </div>
+                <div class="founder-info">
+                    <p>
+                        <strong>Founded by Mr. Chandrakant Krishna Patil</strong>, a qualified engineer with more than 
+                        25 years of rich and professional experience in various fields and positions in the Pump Industry, 
+                        serving both domestic and overseas customers.
+                    </p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem;">
+                Our commitment is to deliver high-quality technical services with precision, reliability, and 
+                customer satisfaction at the core of everything we do.
+            </p>
+            
+            <div class="quality-standards">
+                <h3>Quality Standards & Certifications</h3>
+                <div class="standards-grid">
+                    <div class="standard-item">
+                        <div class="standard-icon">✓</div>
+                        <p>Add your certifications and quality standards here</p>
+                    </div>
+                    <div class="standard-item">
+                        <div class="standard-icon">🏆</div>
+                        <p>Industry compliance standards</p>
+                    </div>
+                    <div class="standard-item">
+                        <div class="standard-icon">⚙️</div>
+                        <p>Safety protocols followed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Equipment We Service</h3>
+                <ul>
+                    <li>Boiler Circulation Pumps</li>
+                    <li>Boiler Feed Pumps</li>
+                    <li>Condensate Extraction Pumps</li>
+                    <li>Cavern Pumps</li>
+                    <li>Canned Motor Pumps</li>
+                    <li>Submersible Pumps (Water & Waste Water)</li>
+                    <li>Centrifugal Pumps</li>
+                    <li>Electrical Control Panels</li>
+                    <li>Motors & DG Sets</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Technical Services</h3>
+                <ul>
+                    <li>Installation & Erection</li>
+                    <li>Commissioning</li>
+                    <li>Troubleshooting</li>
+                    <li>Overhauling</li>
+                    <li>Repairs & Maintenance</li>
+                    <li>Rewinding Services</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Site Services</h3>
+                <ul>
+                    <li>On-site Supervisory Services</li>
+                    <li>Emergency Repair Services</li>
+                    <li>Preventive Maintenance</li>
+                    <li>Technical Consultation</li>
+                    <li>Equipment Assessment</li>
+                    <li>Performance Optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <h2>Our Work & Projects</h2>
+        <div class="portfolio-intro">
+            <p>
+                With over 25 years of experience in the pump industry, we have successfully completed numerous 
+                projects across domestic and international locations. Our portfolio showcases our expertise 
+                in handling complex rotary equipment challenges.
+            </p>
+        </div>
+        <div class="portfolio-grid">
+            <!-- Project Placeholder 1 -->
+            <div class="portfolio-card">
+                <div class="portfolio-image-placeholder">
+                    <span>📷</span>
+                    <p>Project Photo</p>
+                </div>
+                <div class="portfolio-card-header">
+                    <h3>Project Title Here</h3>
+                    <p class="project-meta">Location • Year</p>
+                </div>
+                <div class="portfolio-card-body">
+                    <p><strong>Client:</strong> Client Name</p>
+                    <p><strong>Scope:</strong> Brief description of work performed</p>
+                    <p class="project-description">
+                        Add detailed project description, challenges faced, solutions provided, 
+                        and outcomes achieved. You can include technical specifications and results.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project Placeholder 2 -->
+            <div class="portfolio-card">
+                <div class="portfolio-image-placeholder">
+                    <span>📷</span>
+                    <p>Project Photo</p>
+                </div>
+                <div class="portfolio-card-header">
+                    <h3>Project Title Here</h3>
+                    <p class="project-meta">Location • Year</p>
+                </div>
+                <div class="portfolio-card-body">
+                    <p><strong>Client:</strong> Client Name</p>
+                    <p><strong>Scope:</strong> Brief description of work performed</p>
+                    <p class="project-description">
+                        Add detailed project description, challenges faced, solutions provided, 
+                        and outcomes achieved. You can include technical specifications and results.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Project Placeholder 3 -->
+            <div class="portfolio-card">
+                <div class="portfolio-image-placeholder">
+                    <span>📷</span>
+                    <p>Project Photo</p>
+                </div>
+                <div class="portfolio-card-header">
+                    <h3>Project Title Here</h3>
+                    <p class="project-meta">Location • Year</p>
+                </div>
+                <div class="portfolio-card-body">
+                    <p><strong>Client:</strong> Client Name</p>
+                    <p><strong>Scope:</strong> Brief description of work performed</p>
+                    <p class="project-description">
+                        Add detailed project description, challenges faced, solutions provided, 
+                        and outcomes achieved. You can include technical specifications and results.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; color: var(--light-text); font-style: italic;">
+            More projects available upon request. Contact us to learn about our complete portfolio.
+        </p>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2>What Our Clients Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Add customer testimonial or feedback here. Share their experience working with 
+                    GangaSagar TechniServ and the quality of service provided.
+                </p>
+                <div class="testimonial-author">
+                    <strong>Client Name</strong>
+                    <span>Company Name / Position</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Add customer testimonial or feedback here. Share their experience working with 
+                    GangaSagar TechniServ and the quality of service provided.
+                </p>
+                <div class="testimonial-author">
+                    <strong>Client Name</strong>
+                    <span>Company Name / Position</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    Add customer testimonial or feedback here. Share their experience working with 
+                    GangaSagar TechniServ and the quality of service provided.
+                </p>
+                <div class="testimonial-author">
+                    <strong>Client Name</strong>
+                    <span>Company Name / Position</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-item-icon">📞</div>
+                    <div class="contact-item-content">
+                        <strong>Telephone</strong>
+                        <a href="tel:02027371822">020 2737 1822</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <div class="contact-item-content">
+                        <strong>Mobile</strong>
+                        <a href="tel:08806724365">088067 24365</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">✉️</div>
+                    <div class="contact-item-content">
+                        <strong>Email</strong>
+                        <a href="mailto:chandrakant_kpatil@hotmail.com">chandrakant_kpatil@hotmail.com</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <div class="contact-item-content">
+                        <strong>Address</strong>
+                        <p style="color: var(--light-text); margin: 0;">
+                            Flat No. 2, Suvidha Apartment Condominium,<br>
+                            Survey No. 33, Samarth Colony,<br>
+                            Near Beverly Hills, Baner,<br>
+                            Pune – 411045, Maharashtra, INDIA
+                        </p>
+                    </div>
+                </div>
+
+                <div class="business-details">
+                    <p><strong>GST No:</strong> 27ANCPP9454E1ZR</p>
+                    <p><strong>Udyam Registration:</strong> UDYAM-MH-26-0464877</p>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <h3>Request a Quote</h3>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Service Required</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service</option>
+                            <option value="installation">Installation & Erection</option>
+                            <option value="commissioning">Commissioning</option>
+                            <option value="troubleshooting">Troubleshooting</option>
+                            <option value="overhauling">Overhauling</option>
+                            <option value="repairs">Repairs & Maintenance</option>
+                            <option value="rewinding">Rewinding</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message / Project Details *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 GangaSagar TechniServ - All Rights Reserved</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            Technical Services Provider for Rotary Equipment
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                const nav = document.getElementById('mainNav');
+                if (window.innerWidth <= 768) {
+                    nav.classList.remove('active');
+                }
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const nav = document.getElementById('mainNav');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (window.innerWidth <= 768 && 
+                nav.classList.contains('active') && 
+                !nav.contains(e.target) && 
+                e.target !== menuToggle) {
+                nav.classList.remove('active');
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            // Create email body
+            let emailBody = `New Quote Request from ${formData.name}%0D%0A%0D%0A`;
+            emailBody += `Email: ${formData.email}%0D%0A`;
+            if (formData.phone) emailBody += `Phone: ${formData.phone}%0D%0A`;
+            if (formData.company) emailBody += `Company: ${formData.company}%0D%0A`;
+            if (formData.service) emailBody += `Service Required: ${formData.service}%0D%0A`;
+            emailBody += `%0D%0AMessage:%0D%0A${formData.message}`;
+
+            // Create mailto link
+            const mailtoLink = `mailto:chandrakant_kpatil@hotmail.com?subject=Quote Request from ${formData.name}&body=${emailBody}`;
+            
+            // Open default email client
+            window.location.href = mailtoLink;
+            
+            // Show confirmation message
+            alert('Your default email client will open. Please send the email to complete your quote request.');
+            
+            // Optional: Reset form
+            // this.reset();
+        });
+    </script>
+</body>
+</html>
